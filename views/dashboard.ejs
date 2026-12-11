@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dashboard - IT Inventory</title>
   <link href="../ldn/output.css" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/itrack-theme.css">
   <link rel="stylesheet" href="/fontawesome/css/all.min.css">
   <script src="../ldn/jquery-3.7.1.min.js"></script>
   <script src="../ldn/chart.js"></script>
@@ -74,7 +75,7 @@
     <%- include('partials/sidebar', { page: 'dashboard', baseUrl: baseUrl, accessLevel: accessLevel }) %>
     
     <main class="ml-72 flex-1 p-8">
-      <h1 style="color: #0F828C;" class="text-3xl font-semibold">Dashboard</h1>
+      <h1 style="color: #4F86A8;" class="text-3xl font-semibold">Dashboard</h1>
 
       <div class="mt-6 grid grid-cols-1 lg:grid-cols-2 2xl:grid-cols-3 gap-6">
         <section class="bg-white rounded-xl shadow p-5 flex flex-col">
@@ -133,7 +134,7 @@
 
         <div id="dashboardSummaryHost" class="w-full overflow-x-auto">
           <table id="dashboardSummaryTable" class="display nowrap" style="width:100%">
-            <thead style="background-color: #0F828C;">
+            <thead style="background-color: #4F86A8;">
               <tr>
                 <th class="px-4 py-3 text-left text-xs font-semibold text-white uppercase tracking-wider whitespace-nowrap">Category</th>
                 <th class="px-4 py-3 text-left text-xs font-semibold text-white uppercase tracking-wider whitespace-nowrap">Label</th>
@@ -390,7 +391,7 @@
           "doughnut",
           Object.keys(inventoryStatusCount),
           Object.values(inventoryStatusCount),
-          ["#0F828C", "#22c55e", "#f59e0b", "#ef4444", "#6b7280", "#14b8a6"],
+          ["#4F86A8", "#22c55e", "#f59e0b", "#ef4444", "#6b7280", "#14b8a6"],
           "Inventory Status"
         );
 

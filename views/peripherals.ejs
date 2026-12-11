@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Peripherals - IT Inventory</title>
   <link href="../ldn/output.css" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/itrack-theme.css">
   <link rel="stylesheet" href="/fontawesome/css/all.min.css">
   <script src="../ldn/jquery-3.7.1.min.js"></script>
   <script src="../ldn/sweetalert2@11.js"></script>
@@ -67,14 +68,14 @@
       <main class="ml-72 flex-1 p-8 transition-all duration-300 overflow-x-hidden"
         style="min-width: 0; max-width: 100%;">
         <div class="mb-6">
-          <h1 style="color: #0F828C;" class="text-4xl font-bold">Peripherals</h1>
+          <h1 style="color: #4F86A8;" class="text-4xl font-bold">Peripherals</h1>
           <p style="color: #777777;" class="text-2x1">Peripherals inventory overview</p>
         </div>
 
         <!-- Button Container -->
-        <div class="flex flex-wrap gap-3 justify-start sm:justify-end mb-6">
+        <div class="itrack-page-actions flex flex-wrap gap-3 justify-start sm:justify-end mb-6">
           <!--filter-->
-          <select class="bg-white border border-gray-300 text-gray-700 py-2.5 px-4 focus:outline-none focus:ring-2 focus:ring-[#0F828C] rounded-xl shadow-sm text-sm" id="typeFilter">
+          <select class="bg-white border border-gray-300 text-gray-700 py-2.5 px-4 focus:outline-none focus:ring-2 focus:ring-[#4F86A8] rounded-xl shadow-sm text-sm" id="typeFilter">
             <option value="">All Types</option>
             <option value="Keyboard">Keyboard</option>
             <option value="Mouse">Mouse</option>
@@ -89,7 +90,7 @@
             <option value="AVR">AVR</option>
             <option value="Other">Other</option>
           </select>
-          <select class="bg-white border border-gray-300 text-gray-700 py-2.5 px-4 focus:outline-none focus:ring-2 focus:ring-[#0F828C] rounded-xl shadow-sm text-sm" id="statusFilter">
+          <select class="bg-white border border-gray-300 text-gray-700 py-2.5 px-4 focus:outline-none focus:ring-2 focus:ring-[#4F86A8] rounded-xl shadow-sm text-sm" id="statusFilter">
             <option value="">All Statuses</option>
             <option value="condemned">Condemned</option>
             <option value="inrepair">In Repair</option>
@@ -98,7 +99,7 @@
           </select>
           <% if (isAdmin) { %>
             <button id="openPeripheralModal"
-              class="bg-gradient-to-r from-[#0F828C] to-[#2e5558] hover:from-[#2e5558] hover:to-[#0F828C] text-white px-5 py-2.5 rounded-xl transition-all duration-300 flex items-center gap-2.5 shadow-md hover:shadow-lg transform hover:-translate-y-0.5 focus:outline-none focus:ring-4 focus:ring-[#0F828C] focus:ring-opacity-50 text-sm">
+              class="bg-gradient-to-r from-[#4F86A8] to-[#3E6F8E] hover:from-[#3E6F8E] hover:to-[#4F86A8] text-white px-5 py-2.5 rounded-xl transition-all duration-300 flex items-center gap-2.5 shadow-md hover:shadow-lg transform hover:-translate-y-0.5 focus:outline-none focus:ring-4 focus:ring-[#4F86A8] focus:ring-opacity-50 text-sm">
               <i class="fas fa-plus text-base"></i>
               <span class="font-semibold">Add Peripheral</span>
             </button>
@@ -133,7 +134,7 @@
 
           <div class="w-full overflow-x-auto opacity-0" id="peripheralsTableHost">
             <table id="peripheralsTable" class="display nowrap" style="width:100%">
-              <thead style="background-color: #0F828C;">
+              <thead style="background-color: #4F86A8;">
                 <tr>
 
                   <th
@@ -197,9 +198,9 @@
     <div class="relative z-10 flex min-h-screen items-center justify-center p-4 md:p-6">
       <div class="w-full max-w-6xl max-h-[92vh] overflow-y-auto rounded-xl bg-white shadow-2xl border border-gray-200">
         <div class="sticky top-0 z-10 flex items-center justify-between px-6 py-4 border-b border-gray-200 bg-white rounded-t-xl">
-          <h2 class="text-2xl font-bold" style="color: #0F828C;">Peripherals Inventory Form</h2>
+          <h2 class="text-2xl font-bold" style="color: #4F86A8;">Peripherals Inventory Form</h2>
           <button id="closePeripheralModal" type="button"
-            class="h-10 w-10 rounded-lg text-gray-500 hover:bg-gray-100 hover:text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#0F828C]"
+            class="h-10 w-10 rounded-lg text-gray-500 hover:bg-gray-100 hover:text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#4F86A8]"
             aria-label="Close modal">
             <i class="fas fa-times"></i>
           </button>
@@ -211,17 +212,17 @@
               <div>
                 <label for="brand" class="block text-sm font-medium text-gray-700 mb-2">Brand</label>
                 <input id="brand" name="brand" type="text" required
-                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-[#0F828C] focus:outline-none focus:ring-2 focus:ring-[#0F828C]/20">
+                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-[#4F86A8] focus:outline-none focus:ring-2 focus:ring-[#4F86A8]/20">
               </div>
               <div>
                 <label for="model" class="block text-sm font-medium text-gray-700 mb-2">Model</label>
                 <input id="model" name="model" type="text" required
-                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-[#0F828C] focus:outline-none focus:ring-2 focus:ring-[#0F828C]/20">
+                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-[#4F86A8] focus:outline-none focus:ring-2 focus:ring-[#4F86A8]/20">
               </div>
               <div>
                 <label for="kind_of_peripheral" class="block text-sm font-medium text-gray-700 mb-2">Peripheral Type</label>
                 <select id="kind_of_peripheral" name="kind_of_peripheral" required
-                  class="w-full rounded-xl border border-gray-300 px-4 py-3 bg-white focus:border-[#0F828C] focus:outline-none focus:ring-2 focus:ring-[#0F828C]/20">
+                  class="w-full rounded-xl border border-gray-300 px-4 py-3 bg-white focus:border-[#4F86A8] focus:outline-none focus:ring-2 focus:ring-[#4F86A8]/20">
                   <option value="">Select type...</option>
                   <option value="Keyboard">Keyboard</option>
                   <option value="Mouse">Mouse</option>
@@ -245,7 +246,7 @@
               <div>
                 <label for="peripheral_pdf" class="block text-sm font-medium text-gray-700 mb-2">Upload PDF</label>
                 <input id="peripheral_pdf" name="peripheral_pdf" type="file" accept="application/pdf"
-                  class="w-full rounded-xl border border-gray-300 px-4 py-3 bg-white focus:border-[#0F828C] focus:outline-none focus:ring-2 focus:ring-[#0F828C]/20">
+                  class="w-full rounded-xl border border-gray-300 px-4 py-3 bg-white focus:border-[#4F86A8] focus:outline-none focus:ring-2 focus:ring-[#4F86A8]/20">
               </div>
             </div>
           </section>
@@ -255,17 +256,17 @@
               <div>
                 <label for="peripheral_no" class="block text-sm font-medium text-gray-700 mb-2">Peripheral Number</label>
                 <input id="peripheral_no" name="peripheral_no" type="text" required
-                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-[#0F828C] focus:outline-none focus:ring-2 focus:ring-[#0F828C]/20">
+                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-[#4F86A8] focus:outline-none focus:ring-2 focus:ring-[#4F86A8]/20">
               </div>
               <div>
                 <label for="property_tag" class="block text-sm font-medium text-gray-700 mb-2">Property Tag</label>
                 <input id="property_tag" name="property_tag" type="text" required
-                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-[#0F828C] focus:outline-none focus:ring-2 focus:ring-[#0F828C]/20">
+                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-[#4F86A8] focus:outline-none focus:ring-2 focus:ring-[#4F86A8]/20">
               </div>
               <div>
                 <label for="serial_no" class="block text-sm font-medium text-gray-700 mb-2">Serial Number</label>
                 <input id="serial_no" name="serial_no" type="text" required
-                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-[#0F828C] focus:outline-none focus:ring-2 focus:ring-[#0F828C]/20">
+                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-[#4F86A8] focus:outline-none focus:ring-2 focus:ring-[#4F86A8]/20">
               </div>
             </div>
           </section>
@@ -275,9 +276,9 @@
               <div>
                 <label for="computer_id" class="block text-sm font-medium text-gray-700 mb-2">Computer ID</label>
                 <!--<input id="computer_id" name="computer_id" type="text" 
-                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-[#0F828C] focus:outline-none focus:ring-2 focus:ring-[#0F828C]/20">-->
+                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-[#4F86A8] focus:outline-none focus:ring-2 focus:ring-[#4F86A8]/20">-->
                   <select id="computer_id" name="computer_id"
-                  class="w-full rounded-xl border border-gray-300 px-4 py-3 bg-white focus:border-[#0F828C] focus:outline-none focus:ring-2 focus:ring-[#0F828C]/20">
+                  class="w-full rounded-xl border border-gray-300 px-4 py-3 bg-white focus:border-[#4F86A8] focus:outline-none focus:ring-2 focus:ring-[#4F86A8]/20">
                     <option value="">Select Computer ID...</option>
                     <option value="COM-001">COM-001</option>
                     <option value="COM-002">COM-002</option>
@@ -288,12 +289,12 @@
               <div>
                 <label for="peripheral_user" class="block text-sm font-medium text-gray-700 mb-2">User</label>
                 <input id="peripheral_user" name="peripheral_user" type="text" required
-                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-[#0F828C] focus:outline-none focus:ring-2 focus:ring-[#0F828C]/20">
+                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-[#4F86A8] focus:outline-none focus:ring-2 focus:ring-[#4F86A8]/20">
               </div>
               <div>
                 <label for="user_dept" class="block text-sm font-medium text-gray-700 mb-2">Department</label>
                 <select id="user_dept" name="user_dept" required
-                  class="w-full rounded-xl border border-gray-300 px-4 py-3 bg-white focus:border-[#0F828C] focus:outline-none focus:ring-2 focus:ring-[#0F828C]/20">
+                  class="w-full rounded-xl border border-gray-300 px-4 py-3 bg-white focus:border-[#4F86A8] focus:outline-none focus:ring-2 focus:ring-[#4F86A8]/20">
                   <option value="">Select department...</option>
                   <option value="IT Section">IT Section</option>
                   <option value="Accounting">Accounting</option>
@@ -318,13 +319,16 @@
                   <option value="Property & Supply">Property & Supply</option>
                   <option value="MSS">MSS</option>
                   <option value ="CSR">CSR</option>
-                  <option value="ER">ER</option>
+<<<<<<< HEAD
                   <option value="CQI">CQI</option>
                   <option value="Pulmonary Units">Pulmonary Unit</option>
                   <option value="Physical Therapy">Physical Therapy</option>
                   <option value="OB">OB</option>
                   <option value="Dental">Dental</option>
                   <option value="OPD">OPD</option>
+=======
+                  <option value="ER">ER</option>
+>>>>>>> 9a889e5 (additional ER option 11272026)
                 </select>
               </div>
             </div>
@@ -335,7 +339,7 @@
               <div>
                 <label for="peripheral_status" class="block text-sm font-medium text-gray-700 mb-2">Peripheral Status</label>
                 <select id="peripheral_status" name="peripheral_status" required
-                  class="w-full rounded-xl border border-gray-300 px-4 py-3 bg-white focus:border-[#0F828C] focus:outline-none focus:ring-2 focus:ring-[#0F828C]/20">
+                  class="w-full rounded-xl border border-gray-300 px-4 py-3 bg-white focus:border-[#4F86A8] focus:outline-none focus:ring-2 focus:ring-[#4F86A8]/20">
                   <option value="" selected disabled>Select status...</option>
                   <option value="active">Active</option>
                   <option value="inactive">Inactive</option>
@@ -346,7 +350,7 @@
                <div>
                 <label for="peripheral_status" class="block text-sm font-medium text-gray-700 mb-2">Peripheral Location</label>
                 <select id="peripheral_location" name="peripheral_location" required
-                  class="w-full rounded-xl border border-gray-300 px-4 py-3 bg-white focus:border-[#0F828C] focus:outline-none focus:ring-2 focus:ring-[#0F828C]/20">
+                  class="w-full rounded-xl border border-gray-300 px-4 py-3 bg-white focus:border-[#4F86A8] focus:outline-none focus:ring-2 focus:ring-[#4F86A8]/20">
                   <option value="" selected disabled>Select location...</option>
                   <option value="Floor">Floor</option>
                   <option value="1st Floor">1st Floor</option>
@@ -363,14 +367,14 @@
               <div>
                 <label for="date_of_purchase" class="block text-sm font-medium text-gray-700 mb-2">Date of Purchase</label>
                 <input id="date_of_purchase" name="date_of_purchase" type="date"
-                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-[#0F828C] focus:outline-none focus:ring-2 focus:ring-[#0F828C]/20">
+                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-[#4F86A8] focus:outline-none focus:ring-2 focus:ring-[#4F86A8]/20">
               </div>
             </div>
           </section>
 
           <div class="flex flex-wrap items-center gap-3">
             <button type="submit"
-              class="bg-gradient-to-r from-[#0F828C] to-[#2e5558] hover:from-[#2e5558] hover:to-[#0F828C] text-white px-6 py-3 rounded-xl transition-all duration-300 flex items-center gap-3 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 focus:outline-none focus:ring-4 focus:ring-[#0F828C] focus:ring-opacity-50 font-semibold">
+              class="bg-gradient-to-r from-[#4F86A8] to-[#3E6F8E] hover:from-[#3E6F8E] hover:to-[#4F86A8] text-white px-6 py-3 rounded-xl transition-all duration-300 flex items-center gap-3 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 focus:outline-none focus:ring-4 focus:ring-[#4F86A8] focus:ring-opacity-50 font-semibold">
               <i class="fas fa-plus text-lg"></i>
               <span>Add Peripheral</span>
             </button>
@@ -391,9 +395,9 @@
     <div class="relative z-10 flex min-h-screen items-center justify-center p-4 md:p-6">
       <div class="w-full max-w-5xl rounded-xl bg-white shadow-2xl border border-gray-200">
         <div class="sticky top-0 z-10 flex items-center justify-between px-6 py-4 border-b border-gray-200 bg-white rounded-t-xl">
-          <h2 class="text-2xl font-bold" style="color: #0F828C;">Inactive Peripherals</h2>
+          <h2 class="text-2xl font-bold" style="color: #4F86A8;">Inactive Peripherals</h2>
           <button id="closeInactivePeripheralModal" type="button"
-            class="h-10 w-10 rounded-lg text-gray-500 hover:bg-gray-100 hover:text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#0F828C]"
+            class="h-10 w-10 rounded-lg text-gray-500 hover:bg-gray-100 hover:text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#4F86A8]"
             aria-label="Close modal">
             <i class="fas fa-times"></i>
           </button>
@@ -402,7 +406,7 @@
         <div class="px-6 py-6">
           <div class="overflow-x-auto">
             <table id="inactivePeripheralTable" class="display nowrap" style="width:100%">
-              <thead style="background-color: #0F828C;">
+              <thead style="background-color: #4F86A8;">
                 <tr>
                   <th class="px-4 py-3 text-left text-xs font-semibold text-white uppercase tracking-wider whitespace-nowrap">Brand</th>
                   <th class="px-4 py-3 text-left text-xs font-semibold text-white uppercase tracking-wider whitespace-nowrap">Model</th>
@@ -921,7 +925,7 @@
                 icon: 'info',
                 title: 'No PDF',
                 text: 'No PDF uploaded yet for this peripheral.',
-                confirmButtonColor: '#0F828C'
+                confirmButtonColor: '#4F86A8'
               });
             }
           },
@@ -930,7 +934,7 @@
               icon: 'error',
               title: 'Error',
               text: 'Failed to check/view the PDF.',
-              confirmButtonColor: '#0F828C'
+              confirmButtonColor: '#4F86A8'
             });
           }
         });
@@ -941,13 +945,13 @@
 
         if (this.checkValidity && !this.checkValidity()) {
           if (this.reportValidity) this.reportValidity();
-          Swal.fire({ icon: 'error', title: 'Missing fields', text: 'Please fill out all required fields.', confirmButtonColor: '#0F828C' });
+          Swal.fire({ icon: 'error', title: 'Missing fields', text: 'Please fill out all required fields.', confirmButtonColor: '#4F86A8' });
           return;
         }
 
         const pdfFile = getSelectedPeripheralPdfFile();
         if (pdfFile && !isPdfFile(pdfFile)) {
-          Swal.fire({ icon: 'error', title: 'Invalid file', text: 'PDF files only.', confirmButtonColor: '#0F828C' });
+          Swal.fire({ icon: 'error', title: 'Invalid file', text: 'PDF files only.', confirmButtonColor: '#4F86A8' });
           return;
         }
 
@@ -977,7 +981,7 @@
           showCancelButton: true,
           confirmButtonText: confirmText,
           cancelButtonText: 'Cancel',
-          confirmButtonColor: '#0F828C',
+          confirmButtonColor: '#4F86A8',
           cancelButtonColor: '#d33'
         }).then((result) => {
           if (!result.isConfirmed) return;
@@ -1000,7 +1004,7 @@
                   icon: 'success',
                   title: successTitle,
                   text: extraText ? `${response.message} ${extraText}` : response.message,
-                  confirmButtonColor: '#0F828C'
+                  confirmButtonColor: '#4F86A8'
                 });
                 $peripheralForm[0].reset();
                 tsKind.clear(); tsKind.setValue('');
@@ -1013,18 +1017,18 @@
               };
 
               if (pdfFile && peripheralId) {
-                Swal.fire({ title: 'Uploading PDF...', allowOutsideClick: false, didOpen: () => Swal.showLoading(), confirmButtonColor: '#0F828C' });
+                Swal.fire({ title: 'Uploading PDF...', allowOutsideClick: false, didOpen: () => Swal.showLoading(), confirmButtonColor: '#4F86A8' });
                 uploadPeripheralPdf(peripheralId, pdfFile)
                   .done(function (uploadRes) {
                     if (uploadRes && uploadRes.success) {
                       finalize('(PDF uploaded)');
                     } else {
-                      Swal.fire({ icon: 'error', title: 'Upload failed', text: (uploadRes && uploadRes.message) ? uploadRes.message : 'Failed to upload PDF.', confirmButtonColor: '#0F828C' });
+                      Swal.fire({ icon: 'error', title: 'Upload failed', text: (uploadRes && uploadRes.message) ? uploadRes.message : 'Failed to upload PDF.', confirmButtonColor: '#4F86A8' });
                     }
                   })
                   .fail(function (xhr) {
                     const msg = (xhr && xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Failed to upload PDF.';
-                    Swal.fire({ icon: 'error', title: 'Upload failed', text: msg, confirmButtonColor: '#0F828C' });
+                    Swal.fire({ icon: 'error', title: 'Upload failed', text: msg, confirmButtonColor: '#4F86A8' });
                   });
               } else {
                 finalize('');
@@ -1064,7 +1068,7 @@
                     icon: 'success',
                     title: 'Deleted!',
                     text: 'Peripheral has been deleted.',
-                    confirmButtonColor: '#0F828C'
+                    confirmButtonColor: '#4F86A8'
                   });
                   peripheralsDt.ajax.reload(null, false);
                   if (inactivePeripheralDt) inactivePeripheralDt.ajax.reload(null, false);

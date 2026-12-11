@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Inventory - IT Inventory</title>
   <link href="../ldn/output.css" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/itrack-theme.css">
   <link rel="stylesheet" href="/fontawesome/css/all.min.css">
   <script src="../ldn/jquery-3.7.1.min.js"></script>
   <script src="../ldn/sweetalert2@11.js"></script>
@@ -70,13 +71,13 @@
       <main class="ml-72 flex-1 p-8 transition-all duration-300 overflow-x-hidden"
         style="min-width: 0; max-width: 100%;">
         <div class="mb-6">
-          <h1 style="color: #0F828C;" class="text-4xl font-bold">Computer Inventory</h1>
+          <h1 style="color: #4F86A8;" class="text-4xl font-bold">Computer Inventory</h1>
           <p style="color: #777777;" class="text-2x1">Computer inventory overview</p>
         </div>
 
         <!-- Button Container -->
-        <div class="flex flex-wrap gap-3 justify-start sm:justify-end mb-6">
-          <select class="bg-white border border-gray-300 text-gray-700 py-2.5 px-4 focus:outline-none focus:ring-2 focus:ring-[#0F828C] rounded-xl shadow-sm text-sm" id="statusFilter">
+        <div class="itrack-page-actions flex flex-wrap gap-3 justify-start sm:justify-end mb-6">
+          <select class="bg-white border border-gray-300 text-gray-700 py-2.5 px-4 focus:outline-none focus:ring-2 focus:ring-[#4F86A8] rounded-xl shadow-sm text-sm" id="statusFilter">
             <option value="">All Statuses</option>
             <option value="condemned">Condemned</option>
             <option value="inrepair">In Repair</option>
@@ -84,7 +85,7 @@
             <option value="inactive">Inactive</option>
           </select>
 
-          <select class="bg-white border border-gray-300 text-gray-700 py-2.5 px-4 focus:outline-none focus:ring-2 focus:ring-[#0F828C] rounded-xl shadow-sm text-sm" id="typeFilter">
+          <select class="bg-white border border-gray-300 text-gray-700 py-2.5 px-4 focus:outline-none focus:ring-2 focus:ring-[#4F86A8] rounded-xl shadow-sm text-sm" id="typeFilter">
             <option value="">All Type</option>
             <option value="Desktop">Desktop</option>
             <option value="Laptop">Laptop</option>
@@ -93,7 +94,7 @@
           </select>
           <% if (isAdmin) { %>
             <button id="openComputerModal"
-              class="bg-gradient-to-r from-[#0F828C] to-[#2e5558] hover:from-[#2e5558] hover:to-[#0F828C] text-white px-5 py-2.5 rounded-xl transition-all duration-300 flex items-center gap-2.5 shadow-md hover:shadow-lg transform hover:-translate-y-0.5 focus:outline-none focus:ring-4 focus:ring-[#0F828C] focus:ring-opacity-50 text-sm">
+              class="bg-gradient-to-r from-[#4F86A8] to-[#3E6F8E] hover:from-[#3E6F8E] hover:to-[#4F86A8] text-white px-5 py-2.5 rounded-xl transition-all duration-300 flex items-center gap-2.5 shadow-md hover:shadow-lg transform hover:-translate-y-0.5 focus:outline-none focus:ring-4 focus:ring-[#4F86A8] focus:ring-opacity-50 text-sm">
               <i class="fas fa-plus text-base"></i>
               <span class="font-semibold">Add Computer</span>
             </button>
@@ -131,7 +132,7 @@
 
           <div class="w-full overflow-x-auto opacity-0" id="inventoryTableHost">
             <table id="dashboardTable" class="display nowrap" style="width:100%">
-              <thead style="background-color: #0F828C;">
+              <thead style="background-color: #4F86A8;">
                 <tr>
                   <th class="px-4 py-3 text-left text-xs font-semibold text-white uppercase tracking-wider whitespace-nowrap">PC Number</th>
                   <th class="px-4 py-3 text-left text-xs font-semibold text-white uppercase tracking-wider whitespace-nowrap">Brand</th>
@@ -172,9 +173,9 @@
     <div class="relative z-10 flex min-h-screen items-center justify-center p-4 md:p-6">
       <div class="w-full max-w-7xl max-h-[92vh] overflow-y-auto rounded-xl bg-white shadow-2xl border border-gray-200">
         <div class="sticky top-0 z-10 flex items-center justify-between px-6 py-4 border-b border-gray-200 bg-white rounded-t-xl">
-          <h2 class="text-2xl font-bold" style="color: #0F828C;">Computer Inventory Form</h2>
+          <h2 class="text-2xl font-bold" style="color: #4F86A8;">Computer Inventory Form</h2>
           <button id="closeComputerModal" type="button"
-            class="h-10 w-10 rounded-lg text-gray-500 hover:bg-gray-100 hover:text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#0F828C]"
+            class="h-10 w-10 rounded-lg text-gray-500 hover:bg-gray-100 hover:text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#4F86A8]"
             aria-label="Close modal">
             <i class="fas fa-times"></i>
           </button>
@@ -186,17 +187,17 @@
               <div>
                 <label for="brand" class="block text-sm font-medium text-gray-700 mb-2">Brand</label>
                 <input id="brand" name="brand" type="text" required
-                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-[#0F828C] focus:outline-none focus:ring-2 focus:ring-[#0F828C]/20">
+                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-[#4F86A8] focus:outline-none focus:ring-2 focus:ring-[#4F86A8]/20">
               </div>
               <div>
                 <label for="model" class="block text-sm font-medium text-gray-700 mb-2">Model</label>
                 <input id="model" name="model" type="text" required
-                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-[#0F828C] focus:outline-none focus:ring-2 focus:ring-[#0F828C]/20">
+                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-[#4F86A8] focus:outline-none focus:ring-2 focus:ring-[#4F86A8]/20">
               </div>
               <div>
                 <label for="computer_file" class="block text-sm font-medium text-gray-700 mb-2">Upload Picture/File</label>
                 <input id="computer_file" name="computer_file" type="file" accept="image/*"
-                  class="w-full rounded-xl border border-gray-300 px-4 py-3 bg-white focus:border-[#0F828C] focus:outline-none focus:ring-2 focus:ring-[#0F828C]/20">
+                  class="w-full rounded-xl border border-gray-300 px-4 py-3 bg-white focus:border-[#4F86A8] focus:outline-none focus:ring-2 focus:ring-[#4F86A8]/20">
               </div>
             </div>
           </section>
@@ -206,7 +207,7 @@
               <div>
                 <label for="computer_pdf" class="block text-sm font-medium text-gray-700 mb-2">Upload PDF</label>
                 <input id="computer_pdf" name="computer_pdf" type="file" accept="application/pdf"
-                  class="w-full rounded-xl border border-gray-300 px-4 py-3 bg-white focus:border-[#0F828C] focus:outline-none focus:ring-2 focus:ring-[#0F828C]/20">
+                  class="w-full rounded-xl border border-gray-300 px-4 py-3 bg-white focus:border-[#4F86A8] focus:outline-none focus:ring-2 focus:ring-[#4F86A8]/20">
 
                    
               </div>
@@ -215,7 +216,7 @@
                 <label for="computer_type" class="block text-sm font-medium text-gray-700 mb-2">Computer Type</label>
                    
                    <select id="computer_type" name="computer_type" required
-                      class="w-full rounded-xl border border-gray-300 px-4 py-3 bg-white focus:border-[#0F828C] focus:outline-none focus:ring-2 focus:ring-[#0F828C]/20">
+                      class="w-full rounded-xl border border-gray-300 px-4 py-3 bg-white focus:border-[#4F86A8] focus:outline-none focus:ring-2 focus:ring-[#4F86A8]/20">
                       <option value="" selected disabled>Select status...</option>
                       <option value="Desktop">Desktop</option>
                       <option value="Laptop">Laptop</option>
@@ -233,12 +234,12 @@
               <div>
                 <label for="procie" class="block text-sm font-medium text-gray-700 mb-2">Processor</label>
                 <input id="procie" name="procie" type="text"
-                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-[#0F828C] focus:outline-none focus:ring-2 focus:ring-[#0F828C]/20">
+                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-[#4F86A8] focus:outline-none focus:ring-2 focus:ring-[#4F86A8]/20">
               </div>
               <div>
                 <label for="ram" class="block text-sm font-medium text-gray-700 mb-2">RAM</label>
                 <input id="ram" name="ram" type="text"
-                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-[#0F828C] focus:outline-none focus:ring-2 focus:ring-[#0F828C]/20">
+                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-[#4F86A8] focus:outline-none focus:ring-2 focus:ring-[#4F86A8]/20">
               </div>
             </div>
           </section>
@@ -248,18 +249,18 @@
               <div>
                 <label for="pc_no" class="block text-sm font-medium text-gray-700 mb-2">PC Number</label>
                 <input id="pc_no" name="pc_no" type="text" required
-                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-[#0F828C] focus:outline-none focus:ring-2 focus:ring-[#0F828C]/20">
+                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-[#4F86A8] focus:outline-none focus:ring-2 focus:ring-[#4F86A8]/20">
               </div>
               <div>
                 <label for="property_tag" class="block text-sm font-medium text-gray-700 mb-2">Property Tag</label>
                 <input id="property_tag" name="property_tag" type="text" required
-                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-[#0F828C] focus:outline-none focus:ring-2 focus:ring-[#0F828C]/20">
+                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-[#4F86A8] focus:outline-none focus:ring-2 focus:ring-[#4F86A8]/20">
               </div>
 
                <div>
                 <label for="serial_number" class="block text-sm font-medium text-gray-700 mb-2">Serial Number</label>
                 <input id="serial_number" name="serial_number" type="text" required
-                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-[#0F828C] focus:outline-none focus:ring-2 focus:ring-[#0F828C]/20">
+                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-[#4F86A8] focus:outline-none focus:ring-2 focus:ring-[#4F86A8]/20">
               </div>
 
             </div>
@@ -275,20 +276,20 @@
                 <input id="ip_address" name="ip_address" type="text"  maxlength="15"
                         placeholder="000.000.000.000"
                         autocomplete="off" required
-                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-[#0F828C] focus:outline-none focus:ring-2 focus:ring-[#0F828C]/20">
+                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-[#4F86A8] focus:outline-none focus:ring-2 focus:ring-[#4F86A8]/20">
               </div>
               <div>
                 <label for="mac_address" class="block text-sm font-medium text-gray-700 mb-2">Mac address</label>
                 <input id="mac_address" name="mac_address" type="text"  maxlength="17"
                         placeholder="00:00:00:00:00:00"
                         autocomplete="off" required
-                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-[#0F828C] focus:outline-none focus:ring-2 focus:ring-[#0F828C]/20">
+                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-[#4F86A8] focus:outline-none focus:ring-2 focus:ring-[#4F86A8]/20">
               </div>
 
               <div>
                 <label for="port" class="block text-sm font-medium text-gray-700 mb-2">Port</label>
                 <input id="port" name="port" type="text" required
-                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-[#0F828C] focus:outline-none focus:ring-2 focus:ring-[#0F828C]/20">
+                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-[#4F86A8] focus:outline-none focus:ring-2 focus:ring-[#4F86A8]/20">
               </div>
             </div>
           
@@ -299,7 +300,7 @@
               <div>
                 <label for="pc_status" class="block text-sm font-medium text-gray-700 mb-2">Status</label>
                 <select id="pc_status" name="pc_status" required
-                  class="w-full rounded-xl border border-gray-300 px-4 py-3 bg-white focus:border-[#0F828C] focus:outline-none focus:ring-2 focus:ring-[#0F828C]/20">
+                  class="w-full rounded-xl border border-gray-300 px-4 py-3 bg-white focus:border-[#4F86A8] focus:outline-none focus:ring-2 focus:ring-[#4F86A8]/20">
                   <option value="" selected disabled>Select status...</option>
                   <option value="active">Active</option>
                   <option value="inactive">Inactive</option>
@@ -310,7 +311,7 @@
               <div>
                 <label for="pc_location" class="block text-sm font-medium text-gray-700 mb-2">PC Location</label>
                 <select id="pc_location" name="pc_location" required
-                  class="w-full rounded-xl border border-gray-300 px-4 py-3 bg-white focus:border-[#0F828C] focus:outline-none focus:ring-2 focus:ring-[#0F828C]/20">
+                  class="w-full rounded-xl border border-gray-300 px-4 py-3 bg-white focus:border-[#4F86A8] focus:outline-none focus:ring-2 focus:ring-[#4F86A8]/20">
                 <option value="" selected disabled>Select location...</option>
                 <option value="Floor">Floor</option>
                   <option value="1st Floor">1st Floor</option>
@@ -327,12 +328,12 @@
               <div>
                 <label for="pc_user" class="block text-sm font-medium text-gray-700 mb-2">PC User</label>
                 <input id="pc_user" name="pc_user" type="text" required
-                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-[#0F828C] focus:outline-none focus:ring-2 focus:ring-[#0F828C]/20">
+                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-[#4F86A8] focus:outline-none focus:ring-2 focus:ring-[#4F86A8]/20">
               </div>
               <div>
                 <label for="user_dept" class="block text-sm font-medium text-gray-700 mb-2">Department</label>
                 <select id="user_dept" name="user_dept" required
-                  class="w-full rounded-xl border border-gray-300 px-4 py-3 bg-white focus:border-[#0F828C] focus:outline-none focus:ring-2 focus:ring-[#0F828C]/20">
+                  class="w-full rounded-xl border border-gray-300 px-4 py-3 bg-white focus:border-[#4F86A8] focus:outline-none focus:ring-2 focus:ring-[#4F86A8]/20">
                   <option value="">Select department...</option>
                   <option value="IT Section">IT Section</option>
                   <option value="Accounting">Accounting</option>
@@ -375,12 +376,12 @@
               <div>
                 <label for="os_version" class="block text-sm font-medium text-gray-700 mb-2">OS Version</label>
                 <input id="os_version" name="os_version" type="text"
-                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-[#0F828C] focus:outline-none focus:ring-2 focus:ring-[#0F828C]/20">
+                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-[#4F86A8] focus:outline-none focus:ring-2 focus:ring-[#4F86A8]/20">
               </div>
               <div>
                 <label for="os_license" class="block text-sm font-medium text-gray-700 mb-2">OS License</label>
                 <input id="os_license" name="os_license" type="text"
-                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-[#0F828C] focus:outline-none focus:ring-2 focus:ring-[#0F828C]/20">
+                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-[#4F86A8] focus:outline-none focus:ring-2 focus:ring-[#4F86A8]/20">
               </div>
             </div>
           </section>
@@ -390,24 +391,24 @@
               <div>
                 <label for="date_of_purchase" class="block text-sm font-medium text-gray-700 mb-2">Date of Purchase</label>
                 <input id="date_of_purchase" name="date_of_purchase" type="date"
-                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-[#0F828C] focus:outline-none focus:ring-2 focus:ring-[#0F828C]/20">
+                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-[#4F86A8] focus:outline-none focus:ring-2 focus:ring-[#4F86A8]/20">
               </div>
               <div>
                 <label for="date_of_entry" class="block text-sm font-medium text-gray-700 mb-2">Date of Entry</label>
                 <input id="date_of_entry" name="date_of_entry" type="date"
-                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-[#0F828C] focus:outline-none focus:ring-2 focus:ring-[#0F828C]/20">
+                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-[#4F86A8] focus:outline-none focus:ring-2 focus:ring-[#4F86A8]/20">
               </div>
               <div>
                 <label for="office_license" class="block text-sm font-medium text-gray-700 mb-2">Office License</label>
                 <input id="office_license" name="office_license" type="text"
-                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-[#0F828C] focus:outline-none focus:ring-2 focus:ring-[#0F828C]/20">
+                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-[#4F86A8] focus:outline-none focus:ring-2 focus:ring-[#4F86A8]/20">
               </div>
             </div>
           </section>
 
           <div class="flex flex-wrap items-center gap-3">
             <button type="submit" id="submitComputerForm"
-              class="bg-gradient-to-r from-[#0F828C] to-[#2e5558] hover:from-[#2e5558] hover:to-[#0F828C] text-white px-6 py-3 rounded-xl transition-all duration-300 flex items-center gap-3 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 focus:outline-none focus:ring-4 focus:ring-[#0F828C] focus:ring-opacity-50 font-semibold">
+              class="bg-gradient-to-r from-[#4F86A8] to-[#3E6F8E] hover:from-[#3E6F8E] hover:to-[#4F86A8] text-white px-6 py-3 rounded-xl transition-all duration-300 flex items-center gap-3 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 focus:outline-none focus:ring-4 focus:ring-[#4F86A8] focus:ring-opacity-50 font-semibold">
               <i class="fas fa-plus text-lg"></i>
               <span>Add Computer</span>
             </button>
@@ -430,9 +431,9 @@
     <div class="relative z-10 flex min-h-screen items-center justify-center p-4 md:p-6">
       <div class="w-full max-w-5xl rounded-xl bg-white shadow-2xl border border-gray-200">
         <div class="sticky top-0 z-10 flex items-center justify-between px-6 py-4 border-b border-gray-200 bg-white rounded-t-xl">
-          <h2 class="text-2xl font-bold" style="color: #0F828C;">Inactive Computers</h2>
+          <h2 class="text-2xl font-bold" style="color: #4F86A8;">Inactive Computers</h2>
           <button id="closeInactiveModal" type="button"
-            class="h-10 w-10 rounded-lg text-gray-500 hover:bg-gray-100 hover:text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#0F828C]"
+            class="h-10 w-10 rounded-lg text-gray-500 hover:bg-gray-100 hover:text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#4F86A8]"
             aria-label="Close modal">
             <i class="fas fa-times"></i>
           </button>
@@ -441,7 +442,7 @@
         <div class="px-6 py-6">
           <div class="overflow-x-auto">
             <table id="inactiveTable" class="display nowrap" style="width:100%">
-              <thead style="background-color: #0F828C;">
+              <thead style="background-color: #4F86A8;">
                 <tr>
                   <th class="px-4 py-3 text-left text-xs font-semibold text-white uppercase tracking-wider whitespace-nowrap">PC Number</th>
                   <th class="px-4 py-3 text-left text-xs font-semibold text-white uppercase tracking-wider whitespace-nowrap">Brand</th>
@@ -1064,7 +1065,7 @@
               icon: 'info',
               title: 'No PDF',
               text: 'No PDF uploaded yet for this computer.',
-              confirmButtonColor: '#0F828C'
+              confirmButtonColor: '#4F86A8'
             });
           }
         },
@@ -1073,7 +1074,7 @@
             icon: 'error',
             title: 'Error',
             text: 'Failed to check/view the PDF.',
-            confirmButtonColor: '#0F828C'
+            confirmButtonColor: '#4F86A8'
           });
         }
       });
@@ -1107,7 +1108,7 @@
                   icon: 'success',
                   title: 'Deleted!',
                   text: 'Computer has been deleted.',
-                  confirmButtonColor: '#0F828C'
+                  confirmButtonColor: '#4F86A8'
                 });
                 table.ajax.reload(null, false);
               } else {
@@ -1153,7 +1154,7 @@ $(document).on('submit', '#computerForm', function (e) {
 
   if (this.checkValidity && !this.checkValidity()) {
     if (this.reportValidity) this.reportValidity();
-    Swal.fire({ icon: 'error', title: 'Missing fields', text: 'Please fill out all required fields.', confirmButtonColor: '#0F828C' });
+    Swal.fire({ icon: 'error', title: 'Missing fields', text: 'Please fill out all required fields.', confirmButtonColor: '#4F86A8' });
     return;
   }
 
@@ -1165,7 +1166,7 @@ $(document).on('submit', '#computerForm', function (e) {
       icon: 'error',
       title: 'Invalid image',
       text: 'Supported types: JPG, PNG, WEBP, GIF.',
-      confirmButtonColor: '#0F828C'
+      confirmButtonColor: '#4F86A8'
     });
     return;
   }
@@ -1175,7 +1176,7 @@ $(document).on('submit', '#computerForm', function (e) {
       icon: 'error',
       title: 'Invalid file',
       text: 'PDF files only.',
-      confirmButtonColor: '#0F828C'
+      confirmButtonColor: '#4F86A8'
     });
     return;
   }
@@ -1206,7 +1207,7 @@ $(document).on('submit', '#computerForm', function (e) {
     text,
     icon: 'question',
     showCancelButton: true,
-    confirmButtonColor: '#0F828C',
+    confirmButtonColor: '#4F86A8',
     cancelButtonColor: '#d33',
     confirmButtonText: confirmText,
     cancelButtonText: 'Cancel'
@@ -1235,7 +1236,7 @@ $(document).on('submit', '#computerForm', function (e) {
             icon: 'success',
             title: successTitle,
             text: extraText ? `${response.message} ${extraText}` : response.message,
-            confirmButtonColor: '#0F828C'
+            confirmButtonColor: '#4F86A8'
           });
           closeComputerModal();
           table.ajax.reload(null, false);
@@ -1248,7 +1249,7 @@ $(document).on('submit', '#computerForm', function (e) {
               title: 'Uploading PDF...',
               allowOutsideClick: false,
               didOpen: () => Swal.showLoading(),
-              confirmButtonColor: '#0F828C'
+              confirmButtonColor: '#4F86A8'
             });
 
             uploadComputerPdf(computerId, pdfFile)
@@ -1260,7 +1261,7 @@ $(document).on('submit', '#computerForm', function (e) {
                     icon: 'error',
                     title: 'Upload failed',
                     text: (uploadRes && uploadRes.message) ? uploadRes.message : 'Failed to upload PDF.',
-                    confirmButtonColor: '#0F828C'
+                    confirmButtonColor: '#4F86A8'
                   });
                 }
               })
@@ -1270,7 +1271,7 @@ $(document).on('submit', '#computerForm', function (e) {
                   icon: 'error',
                   title: 'Upload failed',
                   text: msg,
-                  confirmButtonColor: '#0F828C'
+                  confirmButtonColor: '#4F86A8'
                 });
               });
           } else {
@@ -1283,7 +1284,7 @@ $(document).on('submit', '#computerForm', function (e) {
             title: 'Uploading image...',
             allowOutsideClick: false,
             didOpen: () => Swal.showLoading(),
-            confirmButtonColor: '#0F828C'
+            confirmButtonColor: '#4F86A8'
           });
 
           uploadComputerImage(computerId, imageFile)
@@ -1295,7 +1296,7 @@ $(document).on('submit', '#computerForm', function (e) {
                   icon: 'error',
                   title: 'Image upload failed',
                   text: (imgRes && imgRes.message) ? imgRes.message : 'Failed to upload image.',
-                  confirmButtonColor: '#0F828C'
+                  confirmButtonColor: '#4F86A8'
                 });
               }
             })
@@ -1305,7 +1306,7 @@ $(document).on('submit', '#computerForm', function (e) {
                 icon: 'error',
                 title: 'Image upload failed',
                 text: msg,
-                confirmButtonColor: '#0F828C'
+                confirmButtonColor: '#4F86A8'
               });
             });
         } else {

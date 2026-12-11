@@ -2,6 +2,44 @@
 <script src="../../ldn/sweetalert2@11.js"></script>
 
 <style>
+  /* Explicit mobile hamburger visibility; keep it above the drawer and overlays. */
+  #mobileSidebarToggle { display: none; }
+  @media (max-width: 767px) {
+    #mobileSidebarToggle {
+      display: inline-flex !important;
+      position: fixed !important;
+      top: 12px !important;
+      left: 12px !important;
+      z-index: 10000 !important;
+      width: 42px !important;
+      height: 42px !important;
+      align-items: center !important;
+      justify-content: center !important;
+      background: #101c2d !important;
+      color: #fff !important;
+      border: 1px solid #4f86a8 !important;
+      border-radius: 7px !important;
+      box-shadow: 0 3px 12px rgba(16,28,45,.28) !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+    }
+    #mobileSidebarToggle svg {
+      display: block !important;
+      width: 21px !important;
+      height: 21px !important;
+      color: #fff !important;
+      stroke: #fff !important;
+    }
+  }
+
+  @media (max-width: 767px) {
+    body.mobile-sidebar-open #mobileSidebarToggle {
+      display: none !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+  }
+
   /* Only keeping main margin override since it's global */
   @media (min-width: 768px) {
     main {
@@ -13,7 +51,7 @@
   @media (max-width: 767px) {
     main {
       margin-left: 0 !important;
-      padding-top: 4.5rem !important; /* clear fixed mobile top header bar */
+      padding-top: 4.5rem !important; /* reserve space for the standalone mobile menu control */
     }
 
     #sidebar {
@@ -55,6 +93,8 @@
     #sidebar #sidebarHeader {
       justify-content: space-between !important;
     }
+    #sidebar .sidebar-version-short { display: none !important; }
+    #sidebar .sidebar-version-full { display: inline !important; }
   }
 </style>
 
@@ -66,27 +106,25 @@
     : (roleText === 'IT Technician' ? 'fa-screwdriver-wrench' : 'fa-user');
 %>
 
-<!-- Mobile Top Header Bar (Hidden on desktop) -->
-<div id="mobileHeader" style="background-color: #0F828C; z-index: 35;" class="md:hidden fixed top-0 left-0 right-0 h-16 flex items-center justify-between px-4 text-white shadow-md">
-  <button id="mobileSidebarToggle" class="p-2 focus:outline-none hover:bg-white/10 rounded-lg transition-colors" aria-label="Toggle Navigation">
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
-    </svg>
-  </button>
-  <span class="text-lg font-bold tracking-wider">IT INVENTORY</span>
-  <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-white/15">
-    <i class="fas <%= roleIconClass %> text-white text-sm"></i>
-  </span>
-</div>
+<!-- Standalone mobile navigation toggle (no full-width top header) -->
+<button id="mobileSidebarToggle"
+  class="md:hidden fixed top-3 left-3 inline-flex h-10 w-10 items-center justify-center rounded-md text-white focus:outline-none"
+  style="display:none; z-index:10000; background:#101c2d; color:#ffffff; border:1px solid #4f86a8; opacity:1; visibility:visible;"
+  aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+    stroke-width="2" stroke="currentColor" class="h-5 w-5" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+  </svg>
+</button>
 
 <!-- Backdrop Overlay for Mobile Drawer (Hidden on desktop) -->
 <div id="sidebarBackdrop" style="z-index: 40;" class="fixed inset-0 bg-black/50 hidden md:hidden transition-all duration-300 opacity-0 pointer-events-none"></div>
 
-<nav id="sidebar" style="background-color: #0F828C; z-index: 30;" class="group w-20 hover:w-72 transition-all duration-300 text-white h-screen fixed left-0 top-0 overflow-y-auto overflow-x-hidden shadow-xl">
+<nav id="sidebar" style="background-color: #0F828C; z-index: 30;" class="group flex flex-col w-20 hover:w-72 transition-all duration-300 text-white h-screen fixed left-0 top-0 overflow-y-auto overflow-x-hidden shadow-xl">
   <div id="sidebarHeader" class="p-6 border-b border-white/10 flex items-center justify-center group-hover:justify-between transition-all">
     <div class="flex items-center gap-3">
-      <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-white/15">
-        <i class="fas <%= roleIconClass %> text-white"></i>
+      <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-white/10 border border-white/10 overflow-hidden">
+        <img src="/Images/itrack-monogram.png" alt="ITRACK" class="w-full h-full object-contain">
       </span>
 
       <div class="flex flex-col">
@@ -105,7 +143,7 @@
     </button>
   </div>
   
-  <ul class="py-5">
+  <ul class="flex-1 py-5">
     <li class="mb-1 <%= page === 'dashboard' ? 'bg-white/20' : '' %>">
       <a href="#" id="dashboard" class="sidebar-link flex items-center py-4 px-0 justify-center group-hover:px-8 group-hover:justify-start text-white/90 hover:bg-white/15 hover:text-white transition-all">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="sidebar-icon w-6 h-6 flex-shrink-0 mr-0 group-hover:mr-4 transition-all">
@@ -179,6 +217,14 @@
       </a>
     </li>
   </ul>
+
+  <!-- Application version footer -->
+  <div class="itrack-sidebar-version w-full shrink-0 border-t border-white/10 px-3 py-3 text-center">
+    <span class="text-[10px] font-semibold tracking-wider text-white/60 whitespace-nowrap">
+      <span class="sidebar-version-short">v2.0.0</span>
+      <span class="sidebar-version-full hidden group-hover:inline">ITRACK · Version 2.0.0</span>
+    </span>
+  </div>
 </nav>
 
 <script>
@@ -192,6 +238,8 @@
     function openMobileSidebar() {
       $backdrop.removeClass('hidden');
       $sidebar.addClass('open');
+      $('body').addClass('mobile-sidebar-open');
+      $('#mobileSidebarToggle').attr('aria-expanded', 'true');
       setTimeout(() => {
         $backdrop.addClass('opacity-100').removeClass('pointer-events-none');
       }, 50);
@@ -200,6 +248,8 @@
 
     function closeMobileSidebar() {
       $sidebar.removeClass('open');
+      $('body').removeClass('mobile-sidebar-open');
+      $('#mobileSidebarToggle').attr('aria-expanded', 'false');
       $backdrop.removeClass('opacity-100').addClass('pointer-events-none');
       setTimeout(() => {
         if (!$sidebar.hasClass('open')) {

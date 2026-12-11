@@ -21,7 +21,8 @@ const sslOptions = {
 const server = https.createServer(sslOptions,app);
 
 app.use('/fontawesome', express.static('node_modules/@fortawesome/fontawesome-free'));
-app.use('/Images', express.static('Images'));
+app.use('/Images', express.static(path.join(__dirname, 'Images')));
+app.use('/assets', express.static(path.join(__dirname, 'assets')));
 app.set("views", path.join(__dirname, "views"));
 app.use(session(sessionConfig));
 
